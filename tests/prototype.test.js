@@ -129,3 +129,23 @@ test("investment and acquisition panels are wired in HTML", () => {
     assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
   }
 });
+
+test("new and migrated saves initialize all portfolio and property fields", () => {
+  assert.match(game, /products:\[\],acquisitions:\[\],investments:\[\],listedCompany:null/);
+  assert.match(game, /s\.products=s\.products\|\|\[\]/);
+  assert.match(game, /s\.acquisitions=s\.acquisitions\|\|\[\]/);
+  assert.match(game, /s\.investments=s\.investments\|\|\[\]/);
+  assert.match(game, /s\.property=s\.property\|\|null/);
+});
+
+test("IPO listing requires a minimum valuation and dilutes founder shares", () => {
+  assert.match(game, /function launchIPO\(\)/);
+  assert.match(game, /valuation<100000/);
+  assert.match(game, /s\.shareholding=Math\.round\(s\.shareholding\*\.8/);
+  assert.match(game, /function updateListedMarket\(\)/);
+});
+
+test("IPO status and application controls exist in the UI", () => {
+  assert.ok(html.includes('id="ipoState"'));
+  assert.ok(html.includes('id="ipoButton"'));
+});
