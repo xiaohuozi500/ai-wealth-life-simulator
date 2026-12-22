@@ -1,0 +1,13 @@
+{
+  "name": "ai-wealth-life-simulator",
+  "version": "0.9.1",
+  "private": true,
+  "description": "AI时代人生模拟与商业经营游戏",
+  "scripts": {
+    "test": "node --test",
+    "check:syntax": "node --check game.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
