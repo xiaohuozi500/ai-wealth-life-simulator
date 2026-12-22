@@ -55,3 +55,18 @@ test("event and story choices apply debt and wellbeing effects", () => {
 test("large time advances stop once the life ending is reached", () => {
   assert.match(game, /while\(remaining>0&&!s\.ending\)/);
 });
+
+test("company progression and fixed asset systems are wired into the game", () => {
+  assert.match(game, /const COMPANY_LEVELS=\[/);
+  assert.match(game, /const ASSET_CATALOG=\[/);
+  assert.match(game, /function upgradeCompany\(\)/);
+  assert.match(game, /function buyAsset\(id\)/);
+  assert.match(game, /当前办公场景团队容量已满/);
+  assert.match(game, /companyBonus=.*fixedAssets/);
+});
+
+test("company and asset management controls exist in the UI", () => {
+  for (const id of ["companyLevel", "companyCapacity", "companyAssets", "upgradeCompany", "assetList"]) {
+    assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
+  }
+});
