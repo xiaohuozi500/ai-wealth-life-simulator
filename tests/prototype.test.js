@@ -149,3 +149,18 @@ test("IPO status and application controls exist in the UI", () => {
   assert.ok(html.includes('id="ipoState"'));
   assert.ok(html.includes('id="ipoButton"'));
 });
+
+test("listed company public shares can be bought and sold", () => {
+  assert.match(game, /publicSharesHeld:0/);
+  assert.match(game, /function buyPublicShares\(\)/);
+  assert.match(game, /function sellPublicShares\(\)/);
+  assert.match(game, /可交易流通股不足/);
+  assert.match(game, /卖出股数超出持仓/);
+  assert.match(game, /publicSharesHeld\*s\.listedCompany\.price/);
+});
+
+test("stock trading controls are present in the IPO panel", () => {
+  for (const id of ["stockState", "buyShares", "sellShares"]) {
+    assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
+  }
+});
