@@ -87,3 +87,24 @@ test("personal wealth controls are present in the interface", () => {
     assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
   }
 });
+
+test("multi-product catalog and launch flow are implemented", () => {
+  assert.match(game, /const PRODUCT_CATALOG=\[/);
+  assert.match(game, /function launchProduct\(id\)/);
+  assert.match(game, /s\.products\.push/);
+  assert.match(game, /s\.products\.forEach/);
+  assert.match(game, /function companyValuation\(\).*s\.products/s);
+});
+
+test("dividend distribution is not classified as operating expense", () => {
+  assert.match(game, /function distributeDividend\(\)/);
+  assert.match(game, /cashMove\("公司分红总额",-amount\)/);
+  assert.match(game, /cashMove\("创始人收到股东分红",founder\)/);
+  assert.doesNotMatch(game, /tx\("股东分红支出"/);
+});
+
+test("product portfolio interface is wired", () => {
+  for (const id of ["productPortfolio", "productCatalog", "dividendBtn"]) {
+    assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
+  }
+});
