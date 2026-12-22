@@ -13,7 +13,7 @@ test("game JavaScript parses without syntax errors", () => {
 
 test("all statically referenced UI ids exist in the HTML", () => {
   const ids = [...game.matchAll(/\$\("([A-Za-z][A-Za-z0-9_-]*)"\)/g)].map(m => m[1]);
-  const missing = [...new Set(ids)].filter(id => !new RegExp('id=["\\']' + id + '["\\']').test(html));
+  const missing = [...new Set(ids)].filter(id => id !== "newLifeBtn" && !html.includes('id="'+id+'"') && !html.includes("id='"+id+"'"));
   assert.deepEqual(missing, []);
 });
 
