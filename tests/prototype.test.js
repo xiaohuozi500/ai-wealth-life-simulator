@@ -44,3 +44,14 @@ test("annual reports store period totals rather than lifetime totals", () => {
   assert.match(game, /revenue:s\.totalRevenue-prev\.revenueTotal/);
   assert.match(game, /expense:s\.totalExpense-prev\.expenseTotal/);
 });
+
+test("event and story choices apply debt and wellbeing effects", () => {
+  assert.match(game, /if\(x\.debt\)s\.debt=Math\.max\(0,s\.debt\+x\.debt\)/);
+  assert.match(game, /if\(x\.health\)s\.life\.health=/);
+  assert.match(game, /if\(x\.family\)s\.life\.family=/);
+  assert.match(game, /if\(x\.stress\)s\.life\.stress=/);
+});
+
+test("large time advances stop once the life ending is reached", () => {
+  assert.match(game, /while\(remaining>0&&!s\.ending\)/);
+});
