@@ -108,3 +108,24 @@ test("product portfolio interface is wired", () => {
     assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
   }
 });
+
+test("business acquisition and AI equity investment systems exist", () => {
+  assert.match(game, /function acquireRival\(index\)/);
+  assert.match(game, /function investCompany\(id\)/);
+  assert.match(game, /function sellInvestment\(id\)/);
+  assert.match(game, /function updateInvestments\(\)/);
+  assert.match(game, /s\.acquisitions\.forEach/);
+});
+
+test("acquisition and investment principal are balance-sheet movements, not operating expenses", () => {
+  assert.match(game, /cashMove\("收购企业："/);
+  assert.match(game, /cashMove\("投资AI企业："/);
+  assert.doesNotMatch(game, /tx\("收购企业："/);
+  assert.doesNotMatch(game, /tx\("投资AI企业："/);
+});
+
+test("investment and acquisition panels are wired in HTML", () => {
+  for (const id of ["investmentList", "acquisitionList", "rivalList"]) {
+    assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
+  }
+});
