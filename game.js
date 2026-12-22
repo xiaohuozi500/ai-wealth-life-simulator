@@ -10,7 +10,11 @@ const ROUTES=[
 ];
 const fresh=()=>({version:2,gameMinutes:0,lastReal:Date.now(),paused:false,speed:1,cash:3000,otherAssets:0,debt:0,aiSkill:1,aiXp:0,bizSkill:1,energy:100,employees:0,staffRoles:{developer:0,creator:0,operator:0,sales:0},business:null,market:{demand:1,competition:1,trend:"平稳"},ledger:[],monthRevenue:0,monthExpense:0,totalRevenue:0,totalExpense:0,monthIndex:0,decisionMonth:-1,marketing:false,research:false,goalEarned:0,lastDay:0,events:[]});
 function load(){try{let v=JSON.parse(localStorage.getItem(KEY));if(v&&v.version===2)return v;let old=JSON.parse(localStorage.getItem(LEGACY));if(old){let n=fresh();n.gameMinutes=old.t||0;n.lastReal=old.last||Date.now();n.paused=!!old.paused;n.speed=old.speed||1;n.cash=Number(old.cash)||3000;n.aiSkill=old.ai||1;n.aiXp=old.xp||0;n.bizSkill=old.biz||1;n.energy=old.energy??100;n.employees=old.staff||0;n.staffRoles={developer:0,creator:0,operator:0,sales:0};n.monthIndex=Math.floor(n.gameMinutes/MONTH);n.business=old.route?{...old.route,quality:old.route.quality||1,progress:old.progress||0,userProgress:0,users:old.users||0,paid:old.paid||0,projects:old.projects||0}:null;n.ledger=old.ledger||[];n.events.push("已从V0.1存档迁移");return n}}catch{}return fresh()}
-let s=load(),lastFrame=performance.now(),accumulator=0,toastTimer=null;
+let s=load();
+s.staffRoles=s.staffRoles||{developer:0,creator:0,operator:0,sales:0};
+s.market=s.market||{demand:1,competition:1,trend:"平稳"};
+if(s.business){const config=ROUTES.find(x=>x.id===s.business.id);if(config)s.business={...config,...s.business};s.business.userProgress=s.business.userProgress||0;}
+let lastFrame=performance.now(),accumulator=0,toastTimer=null;
 function toast(msg){const el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2100)}
 function persist(silent=true){s.lastReal=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s));if(!silent)toast("存档已保存")}catch{toast("存档失败：本地空间可能不足")}}
 function tx(label,amount){amount=Math.round(amount);s.cash+=amount;if(amount>=0){s.monthRevenue+=amount;s.totalRevenue+=amount;s.goalEarned+=amount}else{s.monthExpense-=amount;s.totalExpense-=amount}s.ledger.unshift({t:s.gameMinutes,label,amount});s.ledger=s.ledger.slice(0,30)}
