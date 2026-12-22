@@ -2,3 +2,4 @@
 .business{transition:border-color .2s}.business:hover{border-color:#4c8b82}[data-hire-role]{font-size:11px}.selected{background:#17483e;border-color:#56c9a2}.market-up{color:#65dba5}
 .lead{border-color:#3b6570}.lead .actions{margin-top:8px}.lead .actions button{flex:1}.entry small{white-space:nowrap;color:#8196ad}.business{transition:border-color .2s}
 .event-choice{display:block;width:100%;text-align:left;margin-top:8px;background:#3b3328;border-color:#776342;white-space:normal}.event-card{padding:13px;border:1px solid #886b3d;border-radius:12px;background:#30291f}
+#teamState{color:#b8d5d1}.event-choice{white-space:normal;line-height:1.5}
