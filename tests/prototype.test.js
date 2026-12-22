@@ -1,0 +1,46 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { spawnSync } = require("node:child_process");
+
+const game = fs.readFileSync("game.js", "utf8");
+const html = fs.readFileSync("index.html", "utf8");
+
+test("game JavaScript parses without syntax errors", () => {
+  const result = spawnSync(process.execPath, ["--check", "game.js"], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+test("all statically referenced UI ids exist in the HTML", () => {
+  const ids = [...game.matchAll(/\$\("([A-Za-z][A-Za-z0-9_-]*)"\)/g)].map(m => m[1]);
+  const missing = [...new Set(ids)].filter(id => !new RegExp('id=["\\']' + id + '["\\']').test(html));
+  assert.deepEqual(missing, []);
+});
+
+test("event library contains 60 distinct scenario identifiers", () => {
+  const base = [...game.matchAll(/\["(?:viral|model|client|rival|employee|platform|refund|funding|trend|security|burnout|mentor|supplier|word|acquisition)"/g)];
+  const extra = [...game.matchAll(/\["extra_\d+"/g)];
+  assert.equal(base.length, 15);
+  assert.equal(extra.length, 45);
+});
+
+test("first-year story has 12 monthly beats", () => {
+  assert.match(game, /const STORY_BEATS=\[/);
+  assert.equal((game.match(/\["(?:第一份订单|家人的担心|是否辞职|第一个合作伙伴|产品方向争论|第一次大客户|生活被工作挤压|竞争加剧|招聘还是外包|融资邀请|重大挫折|年终选择)"/g) || []).length, 12);
+});
+
+test("life ending system has 12 endings and age-40 trigger", () => {
+  assert.equal((game.match(/id:"(?:ai_tycoon|freedom|founder|solo|balanced|creator|comeback|burnout|insolvent|steady|family|innovator)"/g) || []).length, 12);
+  assert.match(game, /s\.monthIndex>=216/);
+});
+
+test("fallback event choices cannot mint free cash", () => {
+  assert.match(game, /EXTRA_EVENT_CARDS\.forEach\(card=>\{/);
+  assert.match(game, /fallback\.cash=0/);
+  assert.match(game, /fallback\.bizXp=Math\.max\(5/);
+});
+
+test("annual reports store period totals rather than lifetime totals", () => {
+  assert.match(game, /revenue:s\.totalRevenue-prev\.revenueTotal/);
+  assert.match(game, /expense:s\.totalExpense-prev\.expenseTotal/);
+});
