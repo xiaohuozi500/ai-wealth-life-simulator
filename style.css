@@ -3,3 +3,4 @@
 .lead{border-color:#3b6570}.lead .actions{margin-top:8px}.lead .actions button{flex:1}.entry small{white-space:nowrap;color:#8196ad}.business{transition:border-color .2s}
 .event-choice{display:block;width:100%;text-align:left;margin-top:8px;background:#3b3328;border-color:#776342;white-space:normal}.event-card{padding:13px;border:1px solid #886b3d;border-radius:12px;background:#30291f}
 #teamState{color:#b8d5d1}.event-choice{white-space:normal;line-height:1.5}
+#endingPanel{padding:12px;border:1px solid #5b6c83;border-radius:12px;background:#18283a}#endingPanel p{font-size:13px;color:#bdcbd9}#newLifeBtn{width:100%;margin-top:8px;background:#1b8068;border-color:#2ca384}
