@@ -70,3 +70,20 @@ test("company and asset management controls exist in the UI", () => {
     assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
   }
 });
+
+test("property, mortgage, rental income and company equity systems exist", () => {
+  assert.match(game, /const PROPERTY_CATALOG=\[/);
+  assert.match(game, /function buyProperty\(id\)/);
+  assert.match(game, /function raiseCapital\(\)/);
+  assert.match(game, /function monthlyAssetSettlement\(\)/);
+  assert.match(game, /偿还房贷本金/);
+  assert.match(game, /房贷利息支出/);
+  assert.match(game, /住宅租金收入/);
+  assert.match(game, /companyValuation\(\)\*s\.shareholding\/100/);
+});
+
+test("personal wealth controls are present in the interface", () => {
+  for (const id of ["wealthProperty", "propertyList", "companyValuation", "shareholding", "buyCapital"]) {
+    assert.ok(html.includes('id="'+id+'"'), "missing UI id: " + id);
+  }
+});
